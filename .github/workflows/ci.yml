@@ -48,6 +48,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
       - run: docker build -t mcp-skills:ci .
       - name: Run it and wait for the healthcheck
         run: |
